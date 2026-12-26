@@ -1,450 +1,212 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080e18">
-<title>INTRAEDGE | Institutional Market Intelligence</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>INTRAEDGE | Intraday Intelligence Terminal</title>
 <style>
-:root{
---bg:#080e18;--sidebar:#0c1523;--panel:#111d2d;
---panel2:#17263a;--border:#26364b;
---text:#edf3fc;--muted:#8999b0;
---green:#20d6a0;--red:#ff6378;--blue:#65a5ff;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,Helvetica,sans-serif;font-size:13px}
-button,input{font:inherit}
-.header{
-height:64px;background:#0b1421;border-bottom:1px solid var(--border);
-display:flex;align-items:center;justify-content:space-between;
-padding:0 22px;position:sticky;top:0;z-index:10
-}
-.logo{font-size:23px;font-weight:800;letter-spacing:2px}
-.logo span{color:var(--green)}
-.header-right{display:flex;align-items:center;gap:17px;color:var(--muted)}
-.live{color:var(--green);font-size:11px}
-.layout{display:flex;min-height:calc(100vh - 64px)}
-.sidebar{
-width:215px;background:var(--sidebar);
-border-right:1px solid var(--border);
-padding:20px 12px;flex-shrink:0
-}
-.nav-label{font-size:10px;letter-spacing:1.5px;
-color:var(--muted);padding:9px 12px}
-.nav{
-display:block;width:100%;padding:13px 12px;
-margin:3px 0;background:transparent;border:0;
-border-radius:6px;text-align:left;color:#a6b4c8;
-cursor:pointer;font-size:12px
-}
-.nav:hover,.nav.active{background:#1a2c42;color:var(--green)}
-.nav-icon{display:inline-block;width:25px}
-main{flex:1;min-width:0;max-width:1600px;padding:24px}
+:root{--bg:#07111f;--panel:#0d1a2b;--panel2:#122238;--line:#20344d;--text:#e8f0fb;--muted:#8fa3bd;--green:#20d39a;--red:#ff647c;--blue:#6ba8ff;--amber:#f4bd55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,Segoe UI,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:225px 1fr}
+aside{background:#091625;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:22px}
+.brand{padding:0 10px}.brand strong{font-size:20px;letter-spacing:1.5px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.4px;margin-top:3px}
+nav{display:grid;gap:7px}nav button{border:1px solid transparent;background:transparent;color:var(--muted);text-align:left;padding:11px 12px;border-radius:9px}
+nav button.active,nav button:hover{background:#142943;color:#fff;border-color:#29486b}
+.aside-note{margin-top:auto;color:var(--muted);font-size:11px;padding:10px;line-height:1.6}
+main{min-width:0;padding:22px 24px 40px;max-width:1600px;width:100%;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:21px;margin:0}h2{font-size:15px;margin:0 0 12px}.sub{color:var(--muted);font-size:12px}
+.pill{border:1px solid var(--line);padding:6px 10px;border-radius:20px;color:var(--muted);font-size:11px}
+.grid{display:grid;gap:14px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0}
+.metric-label{font-size:11px;color:var(--muted)}.metric-value{font-size:23px;font-weight:750;margin-top:5px}
+.two{grid-template-columns:1.25fr .75fr}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}
+th,td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:600;font-size:11px}
+.stock-link{border:0;background:none;color:#dceaff;padding:0;font-weight:700;text-decoration:underline;text-decoration-color:#46698f;text-underline-offset:3px}
+.stock-link:hover{color:var(--blue)}.buy{color:var(--green)}.sell{color:var(--red)}.neutral{color:var(--muted)}
+.tag{display:inline-block;border-radius:6px;padding:4px 8px;font-size:10px;font-weight:800;background:#17372f;color:var(--green)}
+.tag.selltag{background:#3b202b;color:var(--red)}.tag.reject{background:#3a2e1c;color:var(--amber)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.filter{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:8px 11px;border-radius:8px}
+.search{min-width:190px;flex:1}
+.action{background:#1c3b5d;color:#eaf3ff;border:1px solid #31577e;padding:8px 12px;border-radius:8px}
+.action.active{background:#254f7b}.empty{padding:25px;text-align:center;color:var(--muted)}
+.sector-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sector{padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);font-size:11px}
+.sector b{display:block;font-size:12px;margin-bottom:5px}
+.note{border-left:3px solid var(--amber);padding:10px 12px;background:#282316;color:#ead9ad;border-radius:5px;font-size:11px;margin-top:12px}
 .page{display:none}.page.active{display:block}
-.heading{
-display:flex;justify-content:space-between;align-items:center;
-flex-wrap:wrap;gap:12px;margin-bottom:22px
-}
-h1{font-size:23px;margin:0 0 6px}
-.subtitle{font-size:11px;color:var(--muted)}
-.tag{
-font-size:10px;padding:7px 10px;border-radius:4px;
-border:1px solid var(--border);color:var(--muted)
-}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.card{
-background:var(--panel);border:1px solid var(--border);
-border-radius:8px;padding:15px;min-width:0
-}
-.label{font-size:10px;letter-spacing:.8px;color:var(--muted)}
-.value{font-size:23px;font-weight:700;margin:12px 0 6px}
-.green{color:var(--green)}.red{color:var(--red)}
-.muted{color:var(--muted)}
-.section{
-display:flex;justify-content:space-between;align-items:center;
-gap:10px;margin:25px 0 12px
-}
-.section h2{font-size:15px;margin:0}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;white-space:nowrap}
-th{
-font-size:10px;color:var(--muted);letter-spacing:.7px;
-text-align:left;padding:13px 10px;border-bottom:1px solid var(--border)
-}
-td{padding:13px 10px;border-bottom:1px solid #1e2b3d;font-size:12px}
-tbody tr:hover{background:#17263a}
-.pill{
-display:inline-block;padding:5px 9px;border-radius:4px;
-font-size:10px;font-weight:bold
-}
-.buy{background:#123c31;color:var(--green)}
-.sell{background:#40212c;color:var(--red)}
-.neutral{background:#27354a;color:#b9c7d9}
-.tabs{display:flex;gap:7px;flex-wrap:wrap}
-.tab{
-background:#111d2d;color:var(--muted);
-border:1px solid var(--border);border-radius:5px;
-padding:8px 13px;cursor:pointer
-}
-.tab.active{color:var(--green);border-color:var(--green)}
-.search{
-width:100%;max-width:270px;padding:10px;
-border:1px solid var(--border);border-radius:5px;
-background:#0b1421;color:white;outline:none
-}
-.heatmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.heat{
-padding:12px 10px;border-radius:6px;
-background:#12372e;border:1px solid #245442
-}
-.heat.negative{background:#39212b;border-color:#60313e}
-.heat.flat{background:#202d40;border-color:#34445a}
-.heat strong{display:block;font-size:14px;margin-top:8px}
-.heat small{font-size:10px;color:#c0cede}
-.trend{
-display:flex;justify-content:space-between;align-items:center;
-padding:12px 0;border-bottom:1px solid var(--border)
-}
-.bar{height:7px;background:#29384b;border-radius:10px;overflow:hidden}
-.bar span{height:100%;display:block;background:var(--green)}
-.lock{text-align:center;padding:45px 15px}
-.lock-icon{font-size:38px;color:var(--green)}
-.footer{
-margin-top:32px;padding:17px 0;
-border-top:1px solid var(--border);
-color:var(--muted);font-size:10px
-}
-.note{font-size:10px;color:var(--muted);margin-top:16px}
-@media(max-width:900px){
-.sidebar{width:180px}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:650px){
-.header{height:57px;padding:0 13px}
-.logo{font-size:19px}
-.layout{display:block}
-.sidebar{
-width:100%;display:flex;overflow-x:auto;
-padding:6px;position:sticky;top:57px;z-index:8;
-border-right:0;border-bottom:1px solid var(--border)
-}
-.nav-label{display:none}
-.nav{width:auto;white-space:nowrap;flex-shrink:0;padding:11px}
-.nav-icon{width:auto;margin-right:5px}
-main{padding:17px 11px}
-.grid{gap:8px}
-.card{padding:12px}
-.value{font-size:19px}
-.two{grid-template-columns:1fr}
-.heatmap{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+.overlay{display:none;position:fixed;inset:0;background:#020812d9;z-index:20;align-items:center;justify-content:center;padding:16px}
+.overlay.open{display:flex}.modal{width:min(650px,100%);max-height:92vh;overflow:auto;background:#0d1a2b;border:1px solid #34506f;border-radius:16px;padding:20px;box-shadow:0 25px 90px #0009}
+.modal-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.close{background:#1b2c41;color:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 11px}
+.modal-price{font-size:23px;font-weight:800;margin:9px 0 2px}.scoreline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 10px}
+.score{font-size:20px;font-weight:800}.checks{display:grid;gap:8px}
+.check{display:flex;align-items:center;justify-content:space-between;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 13px}
+.check-left{display:flex;align-items:center;gap:10px}.mark{font-size:18px;font-weight:900;width:22px;text-align:center}
+.pass .mark{color:var(--green)}.fail .mark{color:var(--red)}
+.result-box{margin-top:14px;padding:13px;border-radius:10px;border:1px solid var(--line);background:#101f31}
+.result-title{font-weight:800;font-size:14px}.result-detail{font-size:11px;color:var(--muted);margin-top:4px}
+footer{color:var(--muted);font-size:10px;margin-top:22px}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{padding:12px 14px;border-right:0;border-bottom:1px solid var(--line);gap:12px}.brand{padding:0 4px}nav{display:flex;overflow:auto}nav button{white-space:nowrap;padding:9px}.aside-note{display:none}main{padding:16px}.two{grid-template-columns:1fr}}
+@media(max-width:600px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:1fr}.sector-grid{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:18px}.modal{padding:15px}}
 </style>
 </head>
 <body>
-
-<header class="header">
- <div class="logo">INTRA<span>EDGE</span></div>
- <div class="header-right">
-  <span class="live">● TERMINAL</span>
-  <span>NSE | INDIA</span>
- </div>
-</header>
-
-<div class="layout">
-
-<aside class="sidebar">
- <div class="nav-label">MARKET INTELLIGENCE</div>
- <button class="nav active" onclick="showPage('overview',this)">
-  <span class="nav-icon">▦</span>Market Overview
- </button>
- <button class="nav" onclick="showPage('scanner',this)">
-  <span class="nav-icon">⌕</span>Stock Scanner
- </button>
- <button class="nav" onclick="showPage('indicators',this)">
-  <span class="nav-icon">✦</span>INTRAEDGE Indicators
- </button>
- <button class="nav" onclick="showPage('sector',this)">
-  <span class="nav-icon">▥</span>Sector Intelligence
- </button>
- <button class="nav" onclick="showPage('oi',this)">
-  <span class="nav-icon">◈</span>OI Intelligence
- </button>
+<div class="app">
+<aside>
+  <div class="brand"><strong>INTRAEDGE</strong><small>INTRADAY MARKET INTELLIGENCE</small></div>
+  <nav id="nav">
+    <button class="active" data-page="overview">Market Overview</button>
+    <button data-page="scanner">Stock Scanner</button>
+    <button data-page="indicators">INTRAEDGE Indicators</button>
+    <button data-page="sectors">Sector Intelligence</button>
+    <button data-page="oi">OI Intelligence</button>
+  </nav>
+  <div class="aside-note">NSE · F&amp;O Universe<br>Prototype interface · Demo data only</div>
 </aside>
-
 <main>
-
-<!-- MARKET OVERVIEW -->
-<section id="overview" class="page active">
- <div class="heading">
-  <div>
-   <h1>Market Overview</h1>
-   <div class="subtitle">Indian Equity Market | Intraday Intelligence</div>
-  </div>
-  <span class="tag">DEMO DATA · NOT LIVE</span>
- </div>
-
- <div class="grid">
-  <div class="card">
-   <div class="label">NIFTY 50</div>
-   <div class="value">24,850.00</div>
-   <span class="green">▲ 0.65%</span>
-  </div>
-  <div class="card">
-   <div class="label">BANK NIFTY</div>
-   <div class="value">58,420.00</div>
-   <span class="green">▲ 0.42%</span>
-  </div>
-  <div class="card">
-   <div class="label">INDIA VIX</div>
-   <div class="value">13.85</div>
-   <span class="red">▼ 1.20%</span>
-  </div>
-  <div class="card">
-   <div class="label">MARKET BREADTH</div>
-   <div class="value">62 : 38</div>
-   <span class="green">Positive bias</span>
-  </div>
- </div>
-
- <div class="section"><h2>Market Participation</h2><span class="tag">ILLUSTRATIVE</span></div>
- <div class="two">
-  <div class="card">
-   <div class="label">ADVANCES</div>
-   <div class="value green">62%</div>
-   <div class="bar"><span style="width:62%"></span></div>
-  </div>
-  <div class="card">
-   <div class="label">DECLINES</div>
-   <div class="value red">38%</div>
-   <div class="bar"><span style="width:38%;background:var(--red)"></span></div>
-  </div>
- </div>
-
- <div class="section">
-  <h2>Sector of the Day</h2>
-  <span class="tag">TOP 2 BUYING / SELLING</span>
- </div>
- <div class="two">
-  <div class="card">
-   <div class="label green">TOP BUYING SECTORS</div>
-   <div class="trend"><b>AUTO</b><span class="green">+1.40%</span></div>
-   <div class="trend"><b>BANK</b><span class="green">+0.85%</span></div>
-  </div>
-  <div class="card">
-   <div class="label red">TOP SELLING SECTORS</div>
-   <div class="trend"><b>METAL</b><span class="red">-1.20%</span></div>
-   <div class="trend"><b>IT</b><span class="red">-0.75%</span></div>
-  </div>
- </div>
-
- <div class="section"><h2>Market Opportunities</h2></div>
- <div class="two">
-  <div class="card">
-   <span class="pill buy">BUY SIDE</span>
-   <div class="value green">12 Stocks</div>
-   <span class="muted">Illustrative signals</span>
-  </div>
-  <div class="card">
-   <span class="pill sell">SELL SIDE</span>
-   <div class="value red">08 Stocks</div>
-   <span class="muted">Illustrative signals</span>
-  </div>
- </div>
-</section>
-
-<!-- STOCK SCANNER -->
-<section id="scanner" class="page">
- <div class="heading">
-  <div>
-   <h1>Stock Scanner</h1>
-   <div class="subtitle">F&O Universe | Intraday Opportunities</div>
-  </div>
-  <span class="tag">DEMO DATA</span>
- </div>
-
- <div class="card">
-  <div class="tabs" id="filters">
-   <button class="tab active" onclick="filterStocks('ALL',this)">ALL</button>
-   <button class="tab" onclick="filterStocks('BUY',this)">BUY</button>
-   <button class="tab" onclick="filterStocks('SELL',this)">SELL</button>
+  <div class="top">
+    <div><h1 id="pageTitle">Market Overview</h1><div class="sub">Intraday signals and market structure</div></div>
+    <div class="pill">● DEMO DATA · NOT LIVE</div>
   </div>
 
-  <div style="margin:15px 0">
-   <input class="search" id="stockSearch"
-    placeholder="Search stock..." oninput="searchStocks()">
-  </div>
+  <section id="overview" class="page active">
+    <div class="grid metrics">
+      <div class="card"><div class="metric-label">Market Bias</div><div class="metric-value buy">Positive</div></div>
+      <div class="card"><div class="metric-label">BUY Candidates</div><div class="metric-value" id="buyCount">—</div></div>
+      <div class="card"><div class="metric-label">SELL Candidates</div><div class="metric-value" id="sellCount">—</div></div>
+      <div class="card"><div class="metric-label">Trend-Aligned Stocks</div><div class="metric-value" id="alignedCount">—</div></div>
+    </div>
+    <div class="grid two">
+      <div class="panel">
+        <h2>Trading Opportunities</h2><div class="sub">Select any stock to inspect its five-timeframe trend validation.</div>
+        <div class="table-wrap"><table><thead><tr><th>Stock</th><th>Price</th><th>Change</th><th>Signal</th><th>Trend</th></tr></thead><tbody id="overviewRows"></tbody></table></div>
+      </div>
+      <div class="panel">
+        <h2>Sector of the Day</h2><div class="sub">Top buying and selling sectors · illustrative values</div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:12px">
+          <div><div class="buy" style="font-weight:800;margin-bottom:8px">TOP BUYING</div><div class="sub">Nifty Bank<br>Nifty Financial Services</div></div>
+          <div><div class="sell" style="font-weight:800;margin-bottom:8px">TOP SELLING</div><div class="sub">Nifty IT<br>Nifty Media</div></div>
+        </div>
+        <div class="note">All prices, market readings and sample signals on this prototype are illustrative, not live exchange data.</div>
+      </div>
+    </div>
+  </section>
 
-  <div class="table-wrap">
-   <table>
-    <thead>
-     <tr>
-      <th>STOCK</th><th>PRICE</th><th>CHANGE</th>
-      <th>SIGNAL</th><th>STRENGTH</th>
-     </tr>
-    </thead>
-    <tbody id="stocks">
-     <tr data-side="BUY"><td>RELIANCE</td><td>1,420.00</td><td class="green">+1.25%</td><td><span class="pill buy">BUY</span></td><td>★★★★</td></tr>
-     <tr data-side="BUY"><td>HDFCBANK</td><td>1,980.00</td><td class="green">+0.85%</td><td><span class="pill buy">BUY</span></td><td>★★★★</td></tr>
-     <tr data-side="BUY"><td>ICICIBANK</td><td>1,350.00</td><td class="green">+1.10%</td><td><span class="pill buy">BUY</span></td><td>★★★★</td></tr>
-     <tr data-side="BUY"><td>SBIN</td><td>810.00</td><td class="green">+0.75%</td><td><span class="pill buy">BUY</span></td><td>★★★</td></tr>
-     <tr data-side="SELL"><td>CONCOR</td><td>390.00</td><td class="red">-1.35%</td><td><span class="pill sell">SELL</span></td><td>★★★★</td></tr>
-     <tr data-side="SELL"><td>CUMMINS</td><td>4,220.00</td><td class="red">-0.90%</td><td><span class="pill sell">SELL</span></td><td>★★★</td></tr>
-     <tr data-side="SELL"><td>TATASTEEL</td><td>165.00</td><td class="red">-0.65%</td><td><span class="pill sell">SELL</span></td><td>★★★</td></tr>
-    </tbody>
-   </table>
-  </div>
- </div>
+  <section id="scanner" class="page">
+    <div class="panel">
+      <h2>Stock Scanner</h2><div class="sub">Tap a stock name to open the detailed eligibility panel.</div>
+      <div class="toolbar">
+        <button class="action active" data-filter="ALL">ALL</button>
+        <button class="action" data-filter="BUY">BUY</button>
+        <button class="action" data-filter="SELL">SELL</button>
+        <input class="filter search" id="search" placeholder="Search stock symbol…">
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Stock</th><th>LTP</th><th>Change</th><th>Signal</th><th>Trend alignment</th><th>Eligibility</th></tr></thead><tbody id="scannerRows"></tbody></table></div>
+    </div>
+    <div class="note">A 5/5 trend match is mandatory. Trend alignment alone does not create a trade signal; the stock must also pass the platform's remaining signal qualification checks.</div>
+  </section>
 
- <div class="section"><h2>Multi-Timeframe Trend</h2></div>
- <div class="card">
-  <div class="trend"><b>3 MIN</b><span class="pill buy">BULLISH</span></div>
-  <div class="trend"><b>5 MIN</b><span class="pill buy">BULLISH</span></div>
-  <div class="trend"><b>15 MIN</b><span class="pill buy">BULLISH</span></div>
-  <div class="trend"><b>30 MIN</b><span class="pill neutral">NEUTRAL</span></div>
-  <div class="trend"><b>1 HOUR</b><span class="pill neutral">NEUTRAL</span></div>
- </div>
- <p class="note">Sample data only. Live market integration is pending.</p>
-</section>
+  <section id="indicators" class="page">
+    <div class="panel"><h2>INTRAEDGE Indicators</h2><div class="sub">Premium access area</div><div class="empty">Indicator workspace will be available after data and access integration.</div></div>
+  </section>
 
-<!-- PREMIUM INDICATORS -->
-<section id="indicators" class="page">
- <div class="heading">
-  <div>
-   <h1>INTRAEDGE Indicators</h1>
-   <div class="subtitle">Proprietary Market Intelligence</div>
-  </div>
-  <span class="tag">PREMIUM</span>
- </div>
- <div class="card lock">
-  <div class="lock-icon">✦</div>
-  <h2>INTRAEDGE Premium</h2>
-  <p class="muted">Advanced market signals and intelligence.</p>
-  <span class="pill neutral">COMING SOON</span>
- </div>
-</section>
+  <section id="sectors" class="page">
+    <div class="panel"><h2>Sector Intelligence</h2><div class="sub">Sector heatmap workspace · values shown here are illustrative placeholders.</div><div class="sector-grid" id="sectorGrid"></div></div>
+  </section>
 
-<!-- SECTOR INTELLIGENCE -->
-<section id="sector" class="page">
- <div class="heading">
-  <div>
-   <h1>Sector Intelligence</h1>
-   <div class="subtitle">Sector Performance | Market Participation</div>
-  </div>
-  <span class="tag">34 INDICES · DEMO DATA</span>
- </div>
+  <section id="oi" class="page">
+    <div class="panel"><h2>OI Intelligence</h2><div class="sub">Options open-interest analysis workspace</div><div class="empty">OI data connection is not configured in this prototype.</div></div>
+  </section>
 
- <div class="section"><h2>Sector Heatmap</h2></div>
- <div class="heatmap" id="heatmap"></div>
- <p class="note">Illustrative performance values. Official index membership and names should be verified before live integration.</p>
-</section>
-
-<!-- OI INTELLIGENCE -->
-<section id="oi" class="page">
- <div class="heading">
-  <div>
-   <h1>OI Intelligence</h1>
-   <div class="subtitle">Options Market Positioning</div>
-  </div>
-  <span class="tag">DATA CONNECTION PENDING</span>
- </div>
-
- <div class="grid">
-  <div class="card"><div class="label">CALL OI</div><div class="value">--</div><small class="muted">Awaiting data</small></div>
-  <div class="card"><div class="label">PUT OI</div><div class="value">--</div><small class="muted">Awaiting data</small></div>
-  <div class="card"><div class="label">PUT-CALL RATIO</div><div class="value">--</div><small class="muted">Awaiting data</small></div>
-  <div class="card"><div class="label">OI BIAS</div><div class="value muted">--</div><small class="muted">Awaiting data</small></div>
- </div>
-
- <div class="section"><h2>Options Chain Intelligence</h2></div>
- <div class="card">
-  <p class="muted">Live options-chain data integration will be added in a future release.</p>
-  <span class="pill neutral">AWAITING DATA CONNECTION</span>
- </div>
-</section>
-
-<footer class="footer">
- <b>INTRAEDGE</b> | INTRADAY MARKET INTELLIGENCE
- <p>Prototype interface. Sample figures are not live market data or trading recommendations.</p>
-</footer>
-
+  <footer>Prototype only. No broker connection, live market feed, trade execution or investment recommendation is provided. Connect and validate a trusted market-data source before using signals in real trading.</footer>
 </main>
 </div>
 
+<div class="overlay" id="stockOverlay" role="dialog" aria-modal="true" aria-labelledby="modalStock">
+ <div class="modal">
+  <div class="modal-head">
+   <div><div class="sub">STOCK VALIDATION</div><h2 id="modalStock" style="font-size:20px;margin:3px 0">—</h2></div>
+   <button class="close" id="closeModal" aria-label="Close">✕</button>
+  </div>
+  <div class="modal-price" id="modalPrice">—</div><div class="sub" id="modalChange">—</div>
+  <div class="scoreline"><div><div class="sub">TIMEFRAME ALIGNMENT SCORE</div><div class="score" id="modalScore">—</div></div><div id="modalSide"></div></div>
+  <div class="checks" id="timeframeChecks"></div>
+  <div class="result-box"><div class="result-title" id="eligibilityTitle">—</div><div class="result-detail" id="eligibilityDetail">—</div></div>
+  <div class="note">The panel displays trend direction only. Proprietary indicator calculations, parameters and screening thresholds are intentionally hidden.</div>
+ </div>
+</div>
+
 <script>
-function showPage(id,button){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('.nav').forEach(b=>b.classList.remove('active'));
- button.classList.add('active');
- window.scrollTo(0,0);
-}
-
-let currentFilter='ALL';
-
-function filterStocks(side,button){
- currentFilter=side;
- document.querySelectorAll('#filters .tab').forEach(b=>b.classList.remove('active'));
- button.classList.add('active');
- searchStocks();
-}
-
-function searchStocks(){
- const q=document.getElementById('stockSearch').value.toUpperCase();
- document.querySelectorAll('#stocks tr').forEach(row=>{
-  const sideMatch=currentFilter==='ALL'||row.dataset.side===currentFilter;
-  const textMatch=row.innerText.toUpperCase().includes(q);
-  row.style.display=sideMatch&&textMatch?'':'none';
- });
-}
-
-const sectors=[
-['Auto','+1.40','up'],
-['Bank','+0.85','up'],
-['Capital Goods','+0.55','up'],
-['Cement','+0.20','up'],
-['Chemicals','-0.35','down'],
-['Commercial Services','+0.25','up'],
-['Construction','+0.45','up'],
-['Consumer Durables','+0.30','up'],
-['Consumer Services','-0.20','down'],
-['Financial Services','+0.65','up'],
-['Financial Services 25/50','+0.50','up'],
-['Financial Services Ex Bank','+0.40','up'],
-['FMCG','+0.15','up'],
-['Healthcare','+0.35','up'],
-['Hospitals','+0.25','up'],
-['Housing Finance','-0.15','down'],
-['Insurance','+0.20','up'],
-['IT','-0.75','down'],
-['Media','-0.45','down'],
-['Metal','-1.20','down'],
-['NBFC','+0.30','up'],
-['Oil and Gas','-0.25','down'],
-['Pharma','+0.40','up'],
-['Power','+0.55','up'],
-['Private Bank','+0.70','up'],
-['PSU Bank','+0.35','up'],
-['Realty','-0.40','down'],
-['REITs and Realty','-0.10','down'],
-['Retail','+0.20','up'],
-['Telecommunications','+0.45','up'],
-['Nifty500 Healthcare','+0.30','up'],
-['MidSmall Financial Services','+0.25','up'],
-['MidSmall Healthcare','-0.15','down'],
-['MidSmall IT and Telecom','-0.35','down']
+const timeframes=["3m","5m","15m","30m","1D"];
+// Illustrative sample records. Replace with validated market-data/API output before production.
+const stocks=[
+ {symbol:"RELIANCE",price:2948.4,change:1.62,signal:"BUY",basePass:true,trends:["Bullish","Bullish","Bullish","Bullish","Bullish"]},
+ {symbol:"HDFCBANK",price:1678.45,change:1.28,signal:"BUY",basePass:true,trends:["Bullish","Bullish","Bullish","Bullish","Neutral"]},
+ {symbol:"ICICIBANK",price:1236.5,change:1.45,signal:"BUY",basePass:true,trends:["Bullish","Bullish","Bullish","Bullish","Bullish"]},
+ {symbol:"SBIN",price:842.3,change:0.94,signal:"BUY",basePass:true,trends:["Bullish","Bullish","Bullish","Neutral","Bullish"]},
+ {symbol:"BHARTIARTL",price:1842.6,change:0.76,signal:"BUY",basePass:true,trends:["Bullish","Bullish","Bullish","Bullish","Bullish"]},
+ {symbol:"CONCOR",price:387.0,change:-1.35,signal:"SELL",basePass:true,trends:["Bearish","Bearish","Bearish","Bearish","Bearish"]},
+ {symbol:"CUMMINS",price:4197.0,change:-0.82,signal:"SELL",basePass:true,trends:["Bearish","Bearish","Bearish","Bearish","Neutral"]},
+ {symbol:"TATASTEEL",price:164.2,change:-1.12,signal:"SELL",basePass:true,trends:["Bearish","Bearish","Bearish","Bearish","Bearish"]},
+ {symbol:"INFY",price:1592.8,change:-0.72,signal:"SELL",basePass:true,trends:["Bearish","Bearish","Neutral","Bearish","Bearish"]},
+ {symbol:"LT",price:3625.0,change:-0.44,signal:"SELL",basePass:true,trends:["Bearish","Bearish","Bearish","Bearish","Bearish"]}
 ];
-
-document.getElementById('heatmap').innerHTML=sectors.map(s=>
- `<div class="heat ${s[2]==='down'?'negative':'flat'}">
- <small>${s[0]}</small>
- <strong class="${s[2]==='down'?'red':'green'}">${s[1]}%</strong>
- </div>`
-).join('');
+let activeFilter="ALL";
+const $=id=>document.getElementById(id);
+function aligned(s){const required=s.signal==="BUY"?"Bullish":"Bearish";return s.trends.filter(t=>t===required).length;}
+function eligible(s){return aligned(s)===5 && s.basePass===true;}
+function eligibilityText(s){if(aligned(s)!==5)return "REJECTED — TREND MISMATCH";if(!s.basePass)return "REJECTED — SIGNAL CHECKS NOT PASSED";return s.signal+" ELIGIBLE";}
+function fmt(n){return "₹"+Number(n).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function stockButton(s){return `<button class="stock-link" data-stock="${s.symbol}">${s.symbol}</button>`;}
+function renderRows(){
+ const filtered=stocks.filter(s=>(activeFilter==="ALL"||s.signal===activeFilter)&&s.symbol.includes($("search")?.value.toUpperCase()||""));
+ const rows=filtered.map(s=>`<tr><td>${stockButton(s)}</td><td>${fmt(s.price)}</td><td class="${s.change>=0?"buy":"sell"}">${s.change>0?"+":""}${s.change.toFixed(2)}%</td><td><span class="tag ${s.signal==="SELL"?"selltag":""}">${s.signal}</span></td><td>${aligned(s)}/5</td><td><span class="tag ${eligible(s)?"": "reject"}">${eligible(s)?"ELIGIBLE":"REJECT"}</span></td></tr>`).join("");
+ $("scannerRows").innerHTML=rows||`<tr><td colspan="6" class="empty">No matching stocks.</td></tr>`;
+ $("overviewRows").innerHTML=stocks.slice(0,6).map(s=>`<tr><td>${stockButton(s)}</td><td>${fmt(s.price)}</td><td class="${s.change>=0?"buy":"sell"}">${s.change>0?"+":""}${s.change.toFixed(2)}%</td><td><span class="tag ${s.signal==="SELL"?"selltag":""}">${s.signal}</span></td><td>${aligned(s)}/5</td></tr>`).join("");
+ document.querySelectorAll("[data-stock]").forEach(b=>b.addEventListener("click",()=>openStock(b.dataset.stock)));
+}
+function openStock(symbol){
+ const s=stocks.find(x=>x.symbol===symbol);if(!s)return;
+ const required=s.signal==="BUY"?"Bullish":"Bearish",score=aligned(s);
+ $("modalStock").textContent=s.symbol;$("modalPrice").textContent=fmt(s.price);
+ $("modalChange").textContent=(s.change>0?"+":"")+s.change.toFixed(2)+"% today · Sample data";
+ $("modalScore").textContent=score+"/5";
+ $("modalSide").innerHTML=`<span class="tag ${s.signal==="SELL"?"selltag":""}">${s.signal} SETUP</span>`;
+ $("timeframeChecks").innerHTML=timeframes.map((tf,i)=>{
+   const pass=s.trends[i]===required;
+   return `<div class="check ${pass?"pass":"fail"}"><div class="check-left"><span class="mark">${pass?"✓":"✕"}</span><strong>${tf}</strong></div><span class="${pass?(s.signal==="BUY"?"buy":"sell"):"neutral"}">${s.trends[i]}</span></div>`;
+ }).join("");
+ $("eligibilityTitle").textContent=eligibilityText(s);
+ $("eligibilityTitle").className="result-title "+(eligible(s)?(s.signal==="BUY"?"buy":"sell"):"");
+ $("eligibilityDetail").textContent=score!==5
+  ? `Required: ${required} on all five timeframes. At least one timeframe is mixed or neutral, so this stock is rejected.`
+  : (s.basePass?`All five timeframes match ${required}. The sample record also passes the remaining signal qualification flag.`:"Trend alignment passes, but the remaining signal qualification checks do not.");
+ $("stockOverlay").classList.add("open");
+}
+function renderSectors(){
+ const names=["Nifty Bank","Nifty Auto","Nifty Financial Services","Nifty IT","Nifty Pharma","Nifty FMCG","Nifty Metal","Nifty Realty","Nifty Energy","Nifty PSU Bank","Nifty Media","Nifty Oil & Gas","Nifty Consumer Durables","Nifty Healthcare","Nifty Chemicals","Nifty Capital Markets","Nifty Infrastructure","Nifty Services Sector","Nifty Commodities","Nifty CPSE","Nifty PSE","Nifty MNC","Nifty India Defence","Nifty India Tourism","Nifty India Manufacturing","Nifty India Digital","Nifty Housing","Nifty Mobility","Nifty Rural","Nifty Transportation & Logistics","Nifty MidSmall Financial Services","Nifty MidSmall Healthcare","Nifty MidSmall IT & Telecom","Nifty MidSmall India Consumption"];
+ $("sectorGrid").innerHTML=names.map((n,i)=>`<div class="sector"><b>${n}</b><span class="${i%3===0?"buy":i%3===1?"sell":"neutral"}">${i%3===0?"+0.8%":i%3===1?"−0.4%":"0.0%"}</span><div class="sub">Illustrative</div></div>`).join("");
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===b.dataset.page));
+ $("pageTitle").textContent=b.textContent;
+}));
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{
+ activeFilter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));renderRows();
+}));
+$("search").addEventListener("input",renderRows);
+$("closeModal").addEventListener("click",()=>$("stockOverlay").classList.remove("open"));
+$("stockOverlay").addEventListener("click",e=>{if(e.target===$("stockOverlay"))$("stockOverlay").classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("stockOverlay").classList.remove("open")});
+$("buyCount").textContent=stocks.filter(s=>s.signal==="BUY"&&eligible(s)).length;
+$("sellCount").textContent=stocks.filter(s=>s.signal==="SELL"&&eligible(s)).length;
+$("alignedCount").textContent=stocks.filter(eligible).length;
+renderRows();renderSectors();
 </script>
 </body>
 </html>
