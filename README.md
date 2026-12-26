@@ -1,311 +1,449 @@
-# intraedge6.github.io
-Intraday Stock Market Intelligence Platform – INTRAEDGE
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INTRAEDGE | Market Intelligence</title>
+<meta name="theme-color" content="#080e18">
+<title>INTRAEDGE | Institutional Market Intelligence</title>
 <style>
-:root {
-  --bg:#080d16;
-  --panel:#111a28;
-  --panel2:#162235;
-  --line:#263449;
-  --text:#edf3fc;
-  --muted:#8291a8;
-  --green:#20d69a;
-  --red:#ff6478;
-  --blue:#5798ff;
+:root{
+--bg:#080e18;--sidebar:#0c1523;--panel:#111d2d;
+--panel2:#17263a;--border:#26364b;
+--text:#edf3fc;--muted:#8999b0;
+--green:#20d6a0;--red:#ff6378;--blue:#65a5ff;
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif;font-size:14px;
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,Helvetica,sans-serif;font-size:13px}
+button,input{font:inherit}
+.header{
+height:64px;background:#0b1421;border-bottom:1px solid var(--border);
+display:flex;align-items:center;justify-content:space-between;
+padding:0 22px;position:sticky;top:0;z-index:10
 }
-header{
- height:66px;background:#0c1421;border-bottom:1px solid var(--line);
- display:flex;align-items:center;justify-content:space-between;
- padding:0 22px;position:sticky;top:0;z-index:5;
-}
-.logo{font-size:22px;font-weight:800;letter-spacing:2px}
+.logo{font-size:23px;font-weight:800;letter-spacing:2px}
 .logo span{color:var(--green)}
+.header-right{display:flex;align-items:center;gap:17px;color:var(--muted)}
 .live{color:var(--green);font-size:11px}
-.layout{display:flex;min-height:calc(100vh - 66px)}
-nav{
- width:205px;background:#0c1421;border-right:1px solid var(--line);
- padding:22px 12px;flex-shrink:0;
+.layout{display:flex;min-height:calc(100vh - 64px)}
+.sidebar{
+width:215px;background:var(--sidebar);
+border-right:1px solid var(--border);
+padding:20px 12px;flex-shrink:0
 }
-.nav-title{font-size:10px;color:var(--muted);padding:8px}
-.nav-btn{
- width:100%;text-align:left;padding:13px 12px;margin:3px 0;
- border:0;border-radius:7px;background:transparent;color:#9eacc0;
- cursor:pointer;font-size:13px;
+.nav-label{font-size:10px;letter-spacing:1.5px;
+color:var(--muted);padding:9px 12px}
+.nav{
+display:block;width:100%;padding:13px 12px;
+margin:3px 0;background:transparent;border:0;
+border-radius:6px;text-align:left;color:#a6b4c8;
+cursor:pointer;font-size:12px
 }
-.nav-btn.active,.nav-btn:hover{
- background:#1b2b40;color:var(--green);
+.nav:hover,.nav.active{background:#1a2c42;color:var(--green)}
+.nav-icon{display:inline-block;width:25px}
+main{flex:1;min-width:0;max-width:1600px;padding:24px}
+.page{display:none}.page.active{display:block}
+.heading{
+display:flex;justify-content:space-between;align-items:center;
+flex-wrap:wrap;gap:12px;margin-bottom:22px
 }
-main{flex:1;padding:24px;min-width:0;max-width:1500px}
-.page{display:none}
-.page.active{display:block}
-h1{font-size:23px;margin:0 0 7px}
-.sub{color:var(--muted);margin-bottom:22px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+h1{font-size:23px;margin:0 0 6px}
+.subtitle{font-size:11px;color:var(--muted)}
+.tag{
+font-size:10px;padding:7px 10px;border-radius:4px;
+border:1px solid var(--border);color:var(--muted)
+}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .card{
- background:var(--panel);border:1px solid var(--line);
- border-radius:10px;padding:16px;min-width:0;
+background:var(--panel);border:1px solid var(--border);
+border-radius:8px;padding:15px;min-width:0
 }
-.card small{color:var(--muted)}
-.value{font-size:23px;font-weight:700;margin:12px 0 5px}
-.up{color:var(--green)}
-.down{color:var(--red)}
-.neutral{color:var(--muted)}
-.section-title{font-size:16px;font-weight:bold;margin:26px 0 13px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-table{width:100%;border-collapse:collapse;white-space:nowrap}
-th,td{padding:13px 10px;border-bottom:1px solid var(--line);text-align:left}
-th{font-size:11px;color:var(--muted)}
-td{font-size:12px}
+.label{font-size:10px;letter-spacing:.8px;color:var(--muted)}
+.value{font-size:23px;font-weight:700;margin:12px 0 6px}
+.green{color:var(--green)}.red{color:var(--red)}
+.muted{color:var(--muted)}
+.section{
+display:flex;justify-content:space-between;align-items:center;
+gap:10px;margin:25px 0 12px
+}
+.section h2{font-size:15px;margin:0}
 .table-wrap{overflow-x:auto}
-.signal{
- display:inline-block;padding:5px 9px;border-radius:5px;
- font-size:10px;font-weight:bold;background:#153b31;color:var(--green)
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{
+font-size:10px;color:var(--muted);letter-spacing:.7px;
+text-align:left;padding:13px 10px;border-bottom:1px solid var(--border)
 }
-.sell{background:#3b202a;color:var(--red)}
-.heatmap{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.heat{
- background:#153b31;border:1px solid #235342;
- padding:12px 8px;border-radius:7px;text-align:center;
- font-size:11px;
+td{padding:13px 10px;border-bottom:1px solid #1e2b3d;font-size:12px}
+tbody tr:hover{background:#17263a}
+.pill{
+display:inline-block;padding:5px 9px;border-radius:4px;
+font-size:10px;font-weight:bold
 }
-.heat.negative{background:#3b202a;border-color:#66313c}
-.heat.flat{background:#202b3b;border-color:#344359}
-.heat strong{display:block;margin-top:7px;font-size:13px}
-.btn{
- background:#1c2e45;color:var(--text);border:1px solid var(--line);
- border-radius:6px;padding:9px 13px;cursor:pointer;
+.buy{background:#123c31;color:var(--green)}
+.sell{background:#40212c;color:var(--red)}
+.neutral{background:#27354a;color:#b9c7d9}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tab{
+background:#111d2d;color:var(--muted);
+border:1px solid var(--border);border-radius:5px;
+padding:8px 13px;cursor:pointer
 }
-.btn.selected{border-color:var(--green);color:var(--green)}
+.tab.active{color:var(--green);border-color:var(--green)}
 .search{
- background:#0b1320;color:white;border:1px solid var(--line);
- padding:11px;border-radius:6px;width:100%;margin-bottom:12px;
+width:100%;max-width:270px;padding:10px;
+border:1px solid var(--border);border-radius:5px;
+background:#0b1421;color:white;outline:none
 }
-.footer{color:var(--muted);font-size:10px;margin-top:30px}
+.heatmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.heat{
+padding:12px 10px;border-radius:6px;
+background:#12372e;border:1px solid #245442
+}
+.heat.negative{background:#39212b;border-color:#60313e}
+.heat.flat{background:#202d40;border-color:#34445a}
+.heat strong{display:block;font-size:14px;margin-top:8px}
+.heat small{font-size:10px;color:#c0cede}
+.trend{
+display:flex;justify-content:space-between;align-items:center;
+padding:12px 0;border-bottom:1px solid var(--border)
+}
+.bar{height:7px;background:#29384b;border-radius:10px;overflow:hidden}
+.bar span{height:100%;display:block;background:var(--green)}
 .lock{text-align:center;padding:45px 15px}
-.lock-icon{font-size:36px;color:var(--green)}
-@media(max-width:850px){
- .layout{display:block}
- nav{
-  width:100%;display:flex;overflow-x:auto;padding:7px;
-  position:sticky;top:66px;z-index:4;border-right:0;
-  border-bottom:1px solid var(--line);
- }
- .nav-title{display:none}
- .nav-btn{white-space:nowrap;width:auto;flex-shrink:0}
- main{padding:17px 12px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .two{grid-template-columns:1fr}
- .heatmap{grid-template-columns:repeat(3,1fr)}
+.lock-icon{font-size:38px;color:var(--green)}
+.footer{
+margin-top:32px;padding:17px 0;
+border-top:1px solid var(--border);
+color:var(--muted);font-size:10px
 }
-@media(max-width:380px){
- .heatmap{grid-template-columns:repeat(2,1fr)}
+.note{font-size:10px;color:var(--muted);margin-top:16px}
+@media(max-width:900px){
+.sidebar{width:180px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+.header{height:57px;padding:0 13px}
+.logo{font-size:19px}
+.layout{display:block}
+.sidebar{
+width:100%;display:flex;overflow-x:auto;
+padding:6px;position:sticky;top:57px;z-index:8;
+border-right:0;border-bottom:1px solid var(--border)
+}
+.nav-label{display:none}
+.nav{width:auto;white-space:nowrap;flex-shrink:0;padding:11px}
+.nav-icon{width:auto;margin-right:5px}
+main{padding:17px 11px}
+.grid{gap:8px}
+.card{padding:12px}
+.value{font-size:19px}
+.two{grid-template-columns:1fr}
+.heatmap{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
 <body>
 
-<header>
+<header class="header">
  <div class="logo">INTRA<span>EDGE</span></div>
- <div class="live">● MARKET TERMINAL</div>
+ <div class="header-right">
+  <span class="live">● TERMINAL</span>
+  <span>NSE | INDIA</span>
+ </div>
 </header>
 
 <div class="layout">
-<nav>
- <div class="nav-title">MARKET INTELLIGENCE</div>
- <button class="nav-btn active" onclick="showPage('overview',this)">▦ Market Overview</button>
- <button class="nav-btn" onclick="showPage('scanner',this)">⌕ Stock Scanner</button>
- <button class="nav-btn" onclick="showPage('indicators',this)">✦ INTRAEDGE Indicators</button>
- <button class="nav-btn" onclick="showPage('sector',this)">▥ Sector Intelligence</button>
- <button class="nav-btn" onclick="showPage('oi',this)">◈ OI Intelligence</button>
-</nav>
+
+<aside class="sidebar">
+ <div class="nav-label">MARKET INTELLIGENCE</div>
+ <button class="nav active" onclick="showPage('overview',this)">
+  <span class="nav-icon">▦</span>Market Overview
+ </button>
+ <button class="nav" onclick="showPage('scanner',this)">
+  <span class="nav-icon">⌕</span>Stock Scanner
+ </button>
+ <button class="nav" onclick="showPage('indicators',this)">
+  <span class="nav-icon">✦</span>INTRAEDGE Indicators
+ </button>
+ <button class="nav" onclick="showPage('sector',this)">
+  <span class="nav-icon">▥</span>Sector Intelligence
+ </button>
+ <button class="nav" onclick="showPage('oi',this)">
+  <span class="nav-icon">◈</span>OI Intelligence
+ </button>
+</aside>
 
 <main>
 
+<!-- MARKET OVERVIEW -->
 <section id="overview" class="page active">
- <h1>Market Overview</h1>
- <div class="sub">Indian Equity Market | Intraday Intelligence</div>
+ <div class="heading">
+  <div>
+   <h1>Market Overview</h1>
+   <div class="subtitle">Indian Equity Market | Intraday Intelligence</div>
+  </div>
+  <span class="tag">DEMO DATA · NOT LIVE</span>
+ </div>
 
  <div class="grid">
   <div class="card">
-   <small>NIFTY 50</small>
+   <div class="label">NIFTY 50</div>
    <div class="value">24,850.00</div>
-   <span class="up">▲ 0.65%</span>
+   <span class="green">▲ 0.65%</span>
   </div>
   <div class="card">
-   <small>BANK NIFTY</small>
+   <div class="label">BANK NIFTY</div>
    <div class="value">58,420.00</div>
-   <span class="up">▲ 0.42%</span>
+   <span class="green">▲ 0.42%</span>
   </div>
   <div class="card">
-   <small>INDIA VIX</small>
+   <div class="label">INDIA VIX</div>
    <div class="value">13.85</div>
-   <span class="down">▼ 1.20%</span>
+   <span class="red">▼ 1.20%</span>
   </div>
   <div class="card">
-   <small>MARKET BREADTH</small>
+   <div class="label">MARKET BREADTH</div>
    <div class="value">62 : 38</div>
-   <span class="up">Positive bias</span>
+   <span class="green">Positive bias</span>
   </div>
  </div>
 
- <div class="section-title">Market Direction</div>
+ <div class="section"><h2>Market Participation</h2><span class="tag">ILLUSTRATIVE</span></div>
  <div class="two">
   <div class="card">
-   <small>ADVANCE / DECLINE</small>
-   <div class="value up">62% Advancing</div>
-   <p class="sub">Illustrative market breadth</p>
+   <div class="label">ADVANCES</div>
+   <div class="value green">62%</div>
+   <div class="bar"><span style="width:62%"></span></div>
   </div>
   <div class="card">
-   <small>INTRADAY MARKET BIAS</small>
-   <div class="value up">BULLISH</div>
-   <p class="sub">Illustrative market assessment</p>
+   <div class="label">DECLINES</div>
+   <div class="value red">38%</div>
+   <div class="bar"><span style="width:38%;background:var(--red)"></span></div>
   </div>
  </div>
 
- <div class="section-title">Today's Opportunities</div>
+ <div class="section">
+  <h2>Sector of the Day</h2>
+  <span class="tag">TOP 2 BUYING / SELLING</span>
+ </div>
  <div class="two">
   <div class="card">
-   <span class="signal">BUY SIDE</span>
-   <div class="value up">12 Stocks</div>
-   <small>Illustrative bullish opportunities</small>
+   <div class="label green">TOP BUYING SECTORS</div>
+   <div class="trend"><b>AUTO</b><span class="green">+1.40%</span></div>
+   <div class="trend"><b>BANK</b><span class="green">+0.85%</span></div>
   </div>
   <div class="card">
-   <span class="signal sell">SELL SIDE</span>
-   <div class="value down">08 Stocks</div>
-   <small>Illustrative bearish opportunities</small>
+   <div class="label red">TOP SELLING SECTORS</div>
+   <div class="trend"><b>METAL</b><span class="red">-1.20%</span></div>
+   <div class="trend"><b>IT</b><span class="red">-0.75%</span></div>
+  </div>
+ </div>
+
+ <div class="section"><h2>Market Opportunities</h2></div>
+ <div class="two">
+  <div class="card">
+   <span class="pill buy">BUY SIDE</span>
+   <div class="value green">12 Stocks</div>
+   <span class="muted">Illustrative signals</span>
+  </div>
+  <div class="card">
+   <span class="pill sell">SELL SIDE</span>
+   <div class="value red">08 Stocks</div>
+   <span class="muted">Illustrative signals</span>
   </div>
  </div>
 </section>
 
+<!-- STOCK SCANNER -->
 <section id="scanner" class="page">
- <h1>Stock Scanner</h1>
- <div class="sub">F&O Universe | Intraday Stock Intelligence</div>
+ <div class="heading">
+  <div>
+   <h1>Stock Scanner</h1>
+   <div class="subtitle">F&O Universe | Intraday Opportunities</div>
+  </div>
+  <span class="tag">DEMO DATA</span>
+ </div>
+
  <div class="card">
-  <button class="btn selected" onclick="filterStocks('ALL',this)">ALL</button>
-  <button class="btn" onclick="filterStocks('BUY',this)">BUY</button>
-  <button class="btn" onclick="filterStocks('SELL',this)">SELL</button>
-  <input class="search" style="margin-top:15px" id="search" placeholder="Search stock..." oninput="searchStocks()">
+  <div class="tabs" id="filters">
+   <button class="tab active" onclick="filterStocks('ALL',this)">ALL</button>
+   <button class="tab" onclick="filterStocks('BUY',this)">BUY</button>
+   <button class="tab" onclick="filterStocks('SELL',this)">SELL</button>
+  </div>
+
+  <div style="margin:15px 0">
+   <input class="search" id="stockSearch"
+    placeholder="Search stock..." oninput="searchStocks()">
+  </div>
+
   <div class="table-wrap">
    <table>
-    <thead><tr><th>STOCK</th><th>PRICE</th><th>CHANGE</th><th>SIGNAL</th><th>RATING</th></tr></thead>
-    <tbody id="stockRows">
-     <tr data-side="BUY"><td>RELIANCE</td><td>1,420</td><td class="up">+1.25%</td><td><span class="signal">BUY</span></td><td>★★★★</td></tr>
-     <tr data-side="BUY"><td>HDFCBANK</td><td>1,980</td><td class="up">+0.85%</td><td><span class="signal">BUY</span></td><td>★★★</td></tr>
-     <tr data-side="BUY"><td>ICICIBANK</td><td>1,350</td><td class="up">+1.10%</td><td><span class="signal">BUY</span></td><td>★★★★</td></tr>
-     <tr data-side="BUY"><td>SBIN</td><td>810</td><td class="up">+0.75%</td><td><span class="signal">BUY</span></td><td>★★★</td></tr>
-     <tr data-side="SELL"><td>CONCOR</td><td>390</td><td class="down">-1.35%</td><td><span class="signal sell">SELL</span></td><td>★★★★</td></tr>
-     <tr data-side="SELL"><td>CUMMINS</td><td>4,220</td><td class="down">-0.90%</td><td><span class="signal sell">SELL</span></td><td>★★★</td></tr>
-     <tr data-side="SELL"><td>TATASTEEL</td><td>165</td><td class="down">-0.65%</td><td><span class="signal sell">SELL</span></td><td>★★★</td></tr>
+    <thead>
+     <tr>
+      <th>STOCK</th><th>PRICE</th><th>CHANGE</th>
+      <th>SIGNAL</th><th>STRENGTH</th>
+     </tr>
+    </thead>
+    <tbody id="stocks">
+     <tr data-side="BUY"><td>RELIANCE</td><td>1,420.00</td><td class="green">+1.25%</td><td><span class="pill buy">BUY</span></td><td>★★★★</td></tr>
+     <tr data-side="BUY"><td>HDFCBANK</td><td>1,980.00</td><td class="green">+0.85%</td><td><span class="pill buy">BUY</span></td><td>★★★★</td></tr>
+     <tr data-side="BUY"><td>ICICIBANK</td><td>1,350.00</td><td class="green">+1.10%</td><td><span class="pill buy">BUY</span></td><td>★★★★</td></tr>
+     <tr data-side="BUY"><td>SBIN</td><td>810.00</td><td class="green">+0.75%</td><td><span class="pill buy">BUY</span></td><td>★★★</td></tr>
+     <tr data-side="SELL"><td>CONCOR</td><td>390.00</td><td class="red">-1.35%</td><td><span class="pill sell">SELL</span></td><td>★★★★</td></tr>
+     <tr data-side="SELL"><td>CUMMINS</td><td>4,220.00</td><td class="red">-0.90%</td><td><span class="pill sell">SELL</span></td><td>★★★</td></tr>
+     <tr data-side="SELL"><td>TATASTEEL</td><td>165.00</td><td class="red">-0.65%</td><td><span class="pill sell">SELL</span></td><td>★★★</td></tr>
     </tbody>
    </table>
   </div>
  </div>
- <p class="footer">Demonstration stocks and prices only. Not live market data.</p>
+
+ <div class="section"><h2>Multi-Timeframe Trend</h2></div>
+ <div class="card">
+  <div class="trend"><b>3 MIN</b><span class="pill buy">BULLISH</span></div>
+  <div class="trend"><b>5 MIN</b><span class="pill buy">BULLISH</span></div>
+  <div class="trend"><b>15 MIN</b><span class="pill buy">BULLISH</span></div>
+  <div class="trend"><b>30 MIN</b><span class="pill neutral">NEUTRAL</span></div>
+  <div class="trend"><b>1 HOUR</b><span class="pill neutral">NEUTRAL</span></div>
+ </div>
+ <p class="note">Sample data only. Live market integration is pending.</p>
 </section>
 
+<!-- PREMIUM INDICATORS -->
 <section id="indicators" class="page">
- <h1>INTRAEDGE Indicators</h1>
- <div class="sub">Premium Market Intelligence</div>
+ <div class="heading">
+  <div>
+   <h1>INTRAEDGE Indicators</h1>
+   <div class="subtitle">Proprietary Market Intelligence</div>
+  </div>
+  <span class="tag">PREMIUM</span>
+ </div>
  <div class="card lock">
   <div class="lock-icon">✦</div>
-  <h2>Premium Access</h2>
-  <p class="sub">Unlock advanced INTRAEDGE market signals and intelligence.</p>
-  <button class="btn selected">COMING SOON</button>
+  <h2>INTRAEDGE Premium</h2>
+  <p class="muted">Advanced market signals and intelligence.</p>
+  <span class="pill neutral">COMING SOON</span>
  </div>
 </section>
 
+<!-- SECTOR INTELLIGENCE -->
 <section id="sector" class="page">
- <h1>Sector Intelligence</h1>
- <div class="sub">Sector strength and market participation</div>
- <div class="two">
-  <div class="card">
-   <small>TOP BUYING SECTOR</small>
-   <div class="value up">AUTO</div>
+ <div class="heading">
+  <div>
+   <h1>Sector Intelligence</h1>
+   <div class="subtitle">Sector Performance | Market Participation</div>
   </div>
-  <div class="card">
-   <small>TOP SELLING SECTOR</small>
-   <div class="value down">METAL</div>
-  </div>
+  <span class="tag">34 INDICES · DEMO DATA</span>
  </div>
- <div class="section-title">Sector Heatmap</div>
+
+ <div class="section"><h2>Sector Heatmap</h2></div>
  <div class="heatmap" id="heatmap"></div>
+ <p class="note">Illustrative performance values. Official index membership and names should be verified before live integration.</p>
 </section>
 
+<!-- OI INTELLIGENCE -->
 <section id="oi" class="page">
- <h1>OI Intelligence</h1>
- <div class="sub">Open Interest Market Analysis</div>
- <div class="grid">
-  <div class="card"><small>CALL OI</small><div class="value">--</div><small>Awaiting data</small></div>
-  <div class="card"><small>PUT OI</small><div class="value">--</div><small>Awaiting data</small></div>
-  <div class="card"><small>PUT-CALL RATIO</small><div class="value">--</div><small>Awaiting data</small></div>
-  <div class="card"><small>OI BIAS</small><div class="value neutral">--</div><small>Awaiting data</small></div>
+ <div class="heading">
+  <div>
+   <h1>OI Intelligence</h1>
+   <div class="subtitle">Options Market Positioning</div>
+  </div>
+  <span class="tag">DATA CONNECTION PENDING</span>
  </div>
- <div class="section-title">OI Analysis</div>
+
+ <div class="grid">
+  <div class="card"><div class="label">CALL OI</div><div class="value">--</div><small class="muted">Awaiting data</small></div>
+  <div class="card"><div class="label">PUT OI</div><div class="value">--</div><small class="muted">Awaiting data</small></div>
+  <div class="card"><div class="label">PUT-CALL RATIO</div><div class="value">--</div><small class="muted">Awaiting data</small></div>
+  <div class="card"><div class="label">OI BIAS</div><div class="value muted">--</div><small class="muted">Awaiting data</small></div>
+ </div>
+
+ <div class="section"><h2>Options Chain Intelligence</h2></div>
  <div class="card">
-  <p class="sub">Live options-chain data integration will be added in a future version.</p>
-  <span class="signal">DATA CONNECTION PENDING</span>
+  <p class="muted">Live options-chain data integration will be added in a future release.</p>
+  <span class="pill neutral">AWAITING DATA CONNECTION</span>
  </div>
 </section>
 
-<div class="footer">
- INTRAEDGE © 2026 | INTRADAY MARKET INTELLIGENCE
- <br><br>Prototype only. Not investment advice.
-</div>
+<footer class="footer">
+ <b>INTRAEDGE</b> | INTRADAY MARKET INTELLIGENCE
+ <p>Prototype interface. Sample figures are not live market data or trading recommendations.</p>
+</footer>
+
 </main>
 </div>
 
 <script>
-function showPage(id,btn){
+function showPage(id,button){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
- document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
+ document.querySelectorAll('.nav').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ window.scrollTo(0,0);
 }
-function filterStocks(side,btn){
- document.querySelectorAll('#scanner .btn').forEach(b=>b.classList.remove('selected'));
- btn.classList.add('selected');
- document.querySelectorAll('#stockRows tr').forEach(row=>{
- row.style.display=(side==='ALL'||row.dataset.side===side)?'':'none';
- });
+
+let currentFilter='ALL';
+
+function filterStocks(side,button){
+ currentFilter=side;
+ document.querySelectorAll('#filters .tab').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ searchStocks();
 }
+
 function searchStocks(){
- const q=document.getElementById('search').value.toUpperCase();
- document.querySelectorAll('#stockRows tr').forEach(row=>{
- row.style.display=row.innerText.toUpperCase().includes(q)?'':'none';
+ const q=document.getElementById('stockSearch').value.toUpperCase();
+ document.querySelectorAll('#stocks tr').forEach(row=>{
+  const sideMatch=currentFilter==='ALL'||row.dataset.side===currentFilter;
+  const textMatch=row.innerText.toUpperCase().includes(q);
+  row.style.display=sideMatch&&textMatch?'':'none';
  });
 }
+
 const sectors=[
- ['AUTO','+1.4','up'],['BANK','+0.8','up'],
- ['FINANCIAL','+0.6','up'],['FMCG','+0.3','up'],
- ['IT','-0.4','negative'],['MEDIA','-0.7','negative'],
- ['METAL','-1.2','negative'],['PHARMA','+0.5','up'],
- ['PSU BANK','+0.9','up'],['PRIVATE BANK','+0.7','up'],
- ['REALTY','-0.5','negative'],['HEALTHCARE','+0.4','up'],
- ['CONSUMER DURABLES','+0.2','up'],['OIL & GAS','-0.3','negative'],
- ['CHEMICALS','+0.1','up'],['CAPITAL MARKETS','+0.6','up'],
- ['DEFENCE','+0.8','up'],['DIGITAL','+0.4','up'],
- ['MANUFACTURING','+0.5','up'],['TOURISM','-0.2','negative'],
- ['CONSUMPTION','+0.3','up'],['INFRASTRUCTURE','+0.6','up'],
- ['SERVICES','+0.2','up'],['MNC','+0.1','up'],
- ['CORPORATE GROUPS','+0.4','up'],['EV & MOBILITY','+0.5','up'],
- ['MIDSMALL FINANCIAL','+0.3','up'],['MIDSMALL HEALTHCARE','+0.2','up'],
- ['MIDSMALL IT','-0.2','negative'],['MIDSMALL CONSUMPTION','+0.1','up'],
- ['MIDSMALL DEFENCE','+0.4','up'],['MIDSMALL MANUFACTURING','+0.3','up'],
- ['MIDSMALL TOURISM','-0.1','negative'],['OTHER INDUSTRIES','0.0','flat']
+['Auto','+1.40','up'],
+['Bank','+0.85','up'],
+['Capital Goods','+0.55','up'],
+['Cement','+0.20','up'],
+['Chemicals','-0.35','down'],
+['Commercial Services','+0.25','up'],
+['Construction','+0.45','up'],
+['Consumer Durables','+0.30','up'],
+['Consumer Services','-0.20','down'],
+['Financial Services','+0.65','up'],
+['Financial Services 25/50','+0.50','up'],
+['Financial Services Ex Bank','+0.40','up'],
+['FMCG','+0.15','up'],
+['Healthcare','+0.35','up'],
+['Hospitals','+0.25','up'],
+['Housing Finance','-0.15','down'],
+['Insurance','+0.20','up'],
+['IT','-0.75','down'],
+['Media','-0.45','down'],
+['Metal','-1.20','down'],
+['NBFC','+0.30','up'],
+['Oil and Gas','-0.25','down'],
+['Pharma','+0.40','up'],
+['Power','+0.55','up'],
+['Private Bank','+0.70','up'],
+['PSU Bank','+0.35','up'],
+['Realty','-0.40','down'],
+['REITs and Realty','-0.10','down'],
+['Retail','+0.20','up'],
+['Telecommunications','+0.45','up'],
+['Nifty500 Healthcare','+0.30','up'],
+['MidSmall Financial Services','+0.25','up'],
+['MidSmall Healthcare','-0.15','down'],
+['MidSmall IT and Telecom','-0.35','down']
 ];
+
 document.getElementById('heatmap').innerHTML=sectors.map(s=>
- `<div class="heat ${s[2]}">${s[0]}<strong>${s[1]}%</strong></div>`
+ `<div class="heat ${s[2]==='down'?'negative':'flat'}">
+ <small>${s[0]}</small>
+ <strong class="${s[2]==='down'?'red':'green'}">${s[1]}%</strong>
+ </div>`
 ).join('');
 </script>
 </body>
